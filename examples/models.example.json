@@ -12,8 +12,8 @@
           "contextWindow": 1000000
         },
         {
-          "id": "gpt-6.2-terra",
-          "name": "GPT-6.2 Terra",
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
           "input": ["text", "image"],
           "reasoning": true
         }

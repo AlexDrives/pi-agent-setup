@@ -9,7 +9,7 @@ if (args.length && (args.length !== 2 || args[0] !== '--agent-dir' || !args[1].t
 }
 
 const destination = resolve(args[1] ?? (process.env.PI_CODING_AGENT_DIR || join(homedir(), '.pi', 'agent')));
-const files = ['AGENTS.md', 'extensions/clipboard-image-attachments.ts', 'extensions/vscode-file-links.ts'];
+const files = ['AGENTS.md', 'extensions/clipboard-image-attachments.ts', 'extensions/vscode-file-links.ts', 'extensions/copilot-payload-recovery.ts'];
 console.log(`Pi agent directory: ${destination}`);
 for (const relative of files) {
   const source = await readFile(new URL(`./agent/${relative}`, import.meta.url));

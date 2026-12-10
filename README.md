@@ -22,7 +22,8 @@ node install.mjs
 ## 模型和登录
 
 - **GitHub Copilot 等内置供应商**：在新电脑的 Pi 中运行 `/login`，再运行 `/model`。登录后模型目录由 Pi 获取，不需要从旧电脑复制缓存。
-- **自定义 OpenAI Responses 网关**：参考 [`examples/models.example.json`](examples/models.example.json)。把 `baseUrl` 换成你自己的服务地址，再把对应的 `providers` 条目合并到 `~/.pi/agent/models.json`，使用 `/login` 配置凭据。示例包含 `gpt-6.2-sol` 和 `gpt-6.2-terra`；模型 ID 和服务支持的能力以你的供应商为准。也可参考 [`examples/settings.example.json`](examples/settings.example.json) 恢复原来的默认模型选择。
+- **GitHub Copilot 图片请求恢复**：Copilot 返回 HTTP 413 时，扩展会逐次从模型请求上下文中省略最早的历史图片并重试，最多 8 张；本地会话记录不变。状态栏显示当前省略数量。它仅处理可通过去除图片恢复的请求；如果没有历史图片可移除或继续 413，需缩小附件或新建会话。
+- **自定义 OpenAI Responses 网关**：参考 [`examples/models.example.json`](examples/models.example.json)。把 `baseUrl` 换成你自己的服务地址，再把对应的 `providers` 条目合并到 `~/.pi/agent/models.json`，使用 `/login` 配置凭据。示例包含 `gpt-6.2-sol` 和 `gpt-6.1-terra`；模型 ID 和服务支持的能力以你的供应商为准。也可参考 [`examples/settings.example.json`](examples/settings.example.json) 恢复原来的默认模型选择。
 - 支持视觉的自定义模型需要声明 `"input": ["text", "image"]`。`pi --list-models` 的 `images` 列能检查 Pi 的配置，但服务端是否真正处理图片，还要实际发送一张截图测试。
 
 ## 实际用法
@@ -37,7 +38,7 @@ node install.mjs
 ## 测试与卸载
 
 - 从仓库根目录运行 `node --test`，测试不联网、不使用真实截图或凭据。
-- 卸载时从 Pi 扩展目录移除这两个 `.ts` 文件，按需从 `AGENTS.md` 移除链接规则，再运行 `/reload`。安装器没有修改其他设置。
+- 卸载时从 Pi 扩展目录移除三个 `.ts` 文件，按需从 `AGENTS.md` 移除链接规则，再运行 `/reload`。安装器没有修改其他设置。
 - 仓库不包含 API 密钥、OAuth 凭据、实际网关地址、图片、会话或模型缓存。
 
 [MIT License](LICENSE)
